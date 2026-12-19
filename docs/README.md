@@ -3,7 +3,7 @@
 This directory is a Mintlify documentation project.
 
 ```bash
-npm run docs:dev
+bun run docs:dev
 ```
 
-The command uses the current Mintlify CLI through `npx`; no docs runtime is added to the published calendar package.
+The command uses the current Mintlify CLI through `bunx`; no docs runtime is added to the published calendar package.

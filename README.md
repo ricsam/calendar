@@ -55,20 +55,24 @@ Try the components in the [live playground](https://ricsam.github.io/calendar/) 
 
 ## Develop
 
+The repository installs its dependencies with [Bun](https://bun.sh) (`bun.lock`); the scripts' tools still run on Node.js (CI uses Node 24).
+
 ```bash
-npm install
-npm run dev       # Vite landing page and component catalog
-npm run typecheck
-npm test
-npm run build
-npm run docs:dev  # Mintlify preview
+bun install
+bun run dev       # Vite landing page and component catalog
+bun run typecheck
+bun run test      # Vitest (`bun test` would start Bun's own test runner instead)
+bun run build
+bun run docs:dev  # Mintlify preview
 ```
+
+`bunfig.toml` holds the repository's supply-chain policy: installs only take package versions published at least three days ago.
 
 ### Demo routing on GitHub Pages
 
 The demo is a single-page app routed with [TanStack Router](https://tanstack.com/router), so `/calendar/`, `/calendar/month`, `/calendar/week`, and `/calendar/navigation` are all real, shareable, bookmarkable URLs.
 
-GitHub Pages serves static files only — it has no rewrite or SPA-fallback configuration — so `npm run build:demo` handles deep links at build time:
+GitHub Pages serves static files only — it has no rewrite or SPA-fallback configuration — so `bun run build:demo` handles deep links at build time:
 
 - The router's `basepath` comes from `import.meta.env.BASE_URL`, which is `/calendar/` on GitHub Pages (the deploy workflow passes `--base`) and `/` locally, so routes, links, and assets share one prefix.
 - A small Vite plugin in `vite.config.ts` copies the built `index.html` shell to `month.html`, `week.html`, and `navigation.html`, so those extensionless URLs return **200** instead of a 404 status.
@@ -81,12 +85,12 @@ Add new routes in `demo/router.tsx` and list their paths in `demo/route-paths.ts
 Add a changeset with every consumer-facing change:
 
 ```bash
-npm run changeset
+bun run changeset
 ```
 
 The `Publish package` workflow runs on `main`. When pending changesets exist it creates or updates a **Version Packages** pull request containing version and changelog updates. Merging that pull request publishes the package and creates the release tag through npm trusted publishing.
 
-The trusted publisher is configured for `ricsam/calendar` and `publish.yml`; no long-lived npm token is used. GitHub Actions needs permission to create pull requests under **Settings → Actions → General**.
+The workflow installs dependencies with Bun but packs and publishes with the npm CLI, which npm trusted publishing requires. The trusted publisher is configured for `ricsam/calendar` and `publish.yml`; no long-lived npm token is used. GitHub Actions needs permission to create pull requests under **Settings → Actions → General**.
 
 ## Scope
 
