@@ -47,7 +47,7 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "npm run build:lib && npm run build:demo",
+    "build": "bun run build:lib && bun run build:demo",
     "build:lib": "tsup",
     "build:demo": "vite build",
     "typecheck": "tsc --noEmit",
@@ -55,11 +55,11 @@
     "test:watch": "TZ=UTC vitest",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "docs:dev": "npx mint@latest dev docs",
+    "docs:dev": "bunx mint@latest dev docs",
     "changeset": "changeset",
     "version-packages": "changeset version",
-    "release": "npm run build:lib && changeset publish",
-    "prepack": "npm run build:lib"
+    "release": "bun run build:lib && changeset publish",
+    "prepack": "bun run build:lib"
   },
   "peerDependencies": {
     "@emotion/react": "^11.0.0",
