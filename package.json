@@ -55,7 +55,7 @@
     "test:watch": "TZ=UTC vitest",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "docs:dev": "bunx mint@latest dev docs",
+    "docs:dev": "cd docs && MINTLIFY_DISABLE_AUTOUPDATE=1 bunx --minimum-release-age=259200 mint@latest dev",
     "changeset": "changeset",
     "version-packages": "changeset version",
     "release": "bun run build:lib && changeset publish",
